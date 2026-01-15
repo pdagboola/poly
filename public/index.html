@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polymarket Analytics</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">📊</div>
+                    <span class="logo-text">Polymarket Analytics</span>
+                </div>
+                <p class="header-subtitle">Understanding prediction market performance</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Step 1: Wallet Input -->
+            <section class="step-section" id="step1" data-step="1">
+                <div class="step-container">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <h2>Enter Wallet Address</h2>
+                        <p>Start by providing the Ethereum wallet address you want to analyze</p>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-wrapper">
+                            <input
+                                type="text"
+                                id="wallet"
+                                placeholder="0x..."
+                                class="wallet-input"
+                            >
+                            <div class="input-hint">
+                                <span id="walletHint">Enter a valid Ethereum wallet address</span>
+                            </div>
+                        </div>
+                        <button class="continue-btn" id="walletContinue">
+                            Continue
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 2: Date Range -->
+            <section class="step-section hidden" id="step2" data-step="2">
+                <div class="step-container">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <h2>Select Time Period</h2>
+                        <p>Choose the date range for your trading analysis</p>
+                    </div>
+
+                    <div class="date-selector">
+                        <div class="date-input-group">
+                            <label for="startDate">From</label>
+                            <input type="date" id="startDate" class="date-input">
+                        </div>
+                        <div class="date-separator">→</div>
+                        <div class="date-input-group">
+                            <label for="endDate">To</label>
+                            <input type="date" id="endDate" class="date-input">
+                        </div>
+                    </div>
+
+                    <div class="step-actions">
+                        <button class="back-btn" id="dateBack">← Back</button>
+                        <button class="continue-btn" id="dateContinue">
+                            Continue
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: Analysis -->
+            <section class="step-section hidden" id="step3" data-step="3">
+                <div class="step-container">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <h2>Run Analysis</h2>
+                        <p>Review your selections and start the comprehensive analysis</p>
+                    </div>
+
+                    <div class="analysis-preview">
+                        <div class="preview-card">
+                            <h4>Analysis Summary</h4>
+                            <div class="preview-details">
+                                <div class="detail-row">
+                                    <span class="detail-label">Wallet</span>
+                                    <span class="detail-value" id="previewWallet">-</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Period</span>
+                                    <span class="detail-value" id="previewPeriod">-</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span class="detail-label">Markets</span>
+                                    <span class="detail-value">~20 estimated</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analysis-actions">
+                        <button class="back-btn" id="analysisBack">← Back</button>
+                        <button class="analyze-btn" id="runAnalysis">
+                            <span class="btn-text">Run Analysis</span>
+                            <div class="btn-spinner"></div>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <section class="loading-section hidden" id="loadingSection">
+                <div class="loading-container">
+                    <div class="loading-visual">
+                        <div class="loading-ring"></div>
+                        <div class="loading-dot"></div>
+                    </div>
+                    <div class="loading-content">
+                        <h3>Analyzing your trading data</h3>
+                        <p id="loadingMessage">Processing wallet activity...</p>
+                        <div class="loading-steps">
+                            <div class="loading-step active" data-step="1">
+                                <div class="step-indicator"></div>
+                                <span>Fetching activity data</span>
+                            </div>
+                            <div class="loading-step" data-step="2">
+                                <div class="step-indicator"></div>
+                                <span>Analyzing market performance</span>
+                            </div>
+                            <div class="loading-step" data-step="3">
+                                <div class="step-indicator"></div>
+                                <span>Calculating metrics</span>
+                            </div>
+                            <div class="loading-step" data-step="4">
+                                <div class="step-indicator"></div>
+                                <span>Generating insights</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results -->
+            <section class="results-section hidden" id="resultsSection">
+                <!-- Summary -->
+                <div class="results-summary" id="resultsSummary">
+                    <div class="summary-header">
+                        <h2>Your Trading Analysis</h2>
+                        <div class="summary-meta">
+                            <span id="summaryWallet">-</span>
+                            <span id="summaryPeriod">-</span>
+                        </div>
+                    </div>
+
+                    <div class="key-metrics">
+                        <div class="metric">
+                            <div class="metric-value" id="summaryVolume">$-</div>
+                            <div class="metric-label">Total Volume</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value" id="summaryMarkets">-</div>
+                            <div class="metric-label">Markets Traded</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value" id="summaryClosed">-</div>
+                            <div class="metric-label">Closed Markets</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value" id="summaryOpen">-</div>
+                            <div class="metric-label">Open Markets</div>
+                        </div>
+                        <div class="metric primary">
+                            <div class="metric-value" id="summaryWinRate">-</div>
+                            <div class="metric-label">Win Rate</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value" id="summaryROI">-%</div>
+                            <div class="metric-label">ROI</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Breakdown -->
+                <div class="results-breakdown hidden" id="resultsBreakdown">
+                    <div class="breakdown-tabs">
+                        <button class="tab-btn active" data-tab="overview">Overview</button>
+                        <button class="tab-btn" data-tab="performance">Performance</button>
+                        <button class="tab-btn" data-tab="markets">Markets</button>
+                    </div>
+
+                    <div class="tab-content">
+                        <!-- Overview Tab -->
+                        <div class="tab-pane active" id="overviewTab">
+                            <div class="overview-grid">
+                                <div class="overview-card">
+                                    <h4>Portfolio Summary</h4>
+                                    <div class="overview-metrics">
+                                        <div class="overview-metric">
+                                            <span class="metric-label">Markets Traded</span>
+                                            <span class="metric-value" id="overviewMarkets">-</span>
+                                        </div>
+                                        <div class="overview-metric">
+                                            <span class="metric-label">Closed Positions</span>
+                                            <span class="metric-value" id="overviewClosed">-</span>
+                                        </div>
+                                        <div class="overview-metric">
+                                            <span class="metric-label">Open Positions</span>
+                                            <span class="metric-value" id="overviewOpen">-</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="overview-card">
+                                    <h4>Financial Overview</h4>
+                                    <div class="overview-metrics">
+                                        <div class="overview-metric">
+                                            <span class="metric-label">Total Volume</span>
+                                            <span class="metric-value" id="overviewVolume">$-</span>
+                                        </div>
+                                        <div class="overview-metric">
+                                            <span class="metric-label">Realized PnL</span>
+                                            <span class="metric-value" id="overviewPnL">$-</span>
+                                        </div>
+                                        <div class="overview-metric">
+                                            <span class="metric-label">ROI (Closed)</span>
+                                            <span class="metric-value" id="overviewROI">-%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Performance Tab -->
+                        <div class="tab-pane" id="performanceTab">
+                            <div class="performance-content">
+                                <h4>Trading Performance</h4>
+                                <div class="performance-metrics">
+                                    <div class="perf-metric">
+                                        <span class="perf-label">Win Rate</span>
+                                        <span class="perf-value" id="perfWinRate">-%</span>
+                                        <span class="perf-desc">of resolved markets</span>
+                                    </div>
+                                    <div class="perf-metric">
+                                        <span class="perf-label">Success Ratio</span>
+                                        <span class="perf-value" id="perfRatio">-</span>
+                                        <span class="perf-desc">profitable vs total</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Markets Tab -->
+                        <div class="tab-pane" id="marketsTab">
+                            <div class="markets-content">
+                                <h4>Market Positions</h4>
+                                <div class="markets-table-container">
+                                    <table class="markets-table" id="marketsTable">
+                                        <thead>
+                                            <tr>
+                                                <th>Market</th>
+                                                <th>Status</th>
+                                                <th>Capital Deployed</th>
+                                                <th>Capital Returned</th>
+                                                <th>Realized PnL</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="marketsTableBody">
+                                            <tr>
+                                                <td colspan="5" class="empty-state">
+                                                    <div class="empty-state-icon">📊</div>
+                                                    <div class="empty-state-title">No Markets Data</div>
+                                                    <div class="empty-state-description">No trading activity found in the selected date range.</div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="results-actions">
+                    <button class="secondary-btn" id="viewDetails">View Details</button>
+                    <button class="primary-btn" id="newAnalysis">New Analysis</button>
+                </div>
+            </section>
+
+            <!-- Error State -->
+            <section class="error-section hidden" id="errorSection">
+                <div class="error-container">
+                    <div class="error-visual">
+                        <div class="error-icon" id="errorIcon">⚠️</div>
+                    </div>
+                    <div class="error-content">
+                        <h3 id="errorTitle">Analysis Error</h3>
+                        <p id="errorMessage">Something went wrong while analyzing your data.</p>
+                        <div class="error-actions">
+                            <button class="retry-btn" id="retryAnalysis">Try Again</button>
+                            <button class="secondary-btn" id="startOver">Start Over</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+<!-- Progress Indicator -->
+<div class="progress-indicator" id="progressIndicator">
+    <div class="progress-steps">
+        <div class="progress-step active" data-step="1">
+            <div class="step-dot"></div>
+            <span class="step-label">Wallet</span>
+        </div>
+        <div class="progress-step" data-step="2">
+            <div class="step-dot"></div>
+            <span class="step-label">Period</span>
+        </div>
+        <div class="progress-step" data-step="3">
+            <div class="step-dot"></div>
+            <span class="step-label">Analysis</span>
+        </div>
+    </div>
+</div>
+    </div>
+
+    <script src="apiClient.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
